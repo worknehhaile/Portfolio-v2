@@ -1,92 +1,28 @@
 "use client";
-
 import { motion } from "framer-motion";
+import { FaGraduationCap, FaLaptopCode, FaShieldAlt } from "react-icons/fa";
 
+const highlights = [
+  { icon: FaGraduationCap, title: "BSc in Information Technology", detail: "Mekelle Institute of Technology · GPA 3.89" },
+  { icon: FaLaptopCode, title: "Information Systems", detail: "Junior Information Systems Officer · Commercial Bank of Ethiopia" },
+  { icon: FaShieldAlt, title: "Security & Networking", detail: "CCNA certified · Google Cybersecurity Certificate" },
+];
 export default function About() {
   return (
-    <motion.section
-      id="about"
-      className="min-h-screen px-6 py-24 scroll-mt-20"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      transition={{ duration: 0.8 }}
-      viewport={{ once: true }}
-    >
-      <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-        
-        {/* LEFT SIDE */}
-        <motion.div
-          initial={{ opacity: 0, x: -60 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="text-4xl font-bold mb-6">About Me</h2>
-
-          <p className="text-gray-400 leading-relaxed">
-            I am a passionate Information Technology graduate with a strong
-            foundation in full-stack web development, networking, and system
-            security. I enjoy building scalable applications and solving real-world
-            problems using modern technologies.
-          </p>
-
-          <p className="text-gray-400 mt-4 leading-relaxed">
-            Currently, I am working as a Junior Information Systems Officer,
-            where I contribute to banking systems and digital solutions.
-            I am also deeply interested in cybersecurity and continuously
-            improving my skills to tackle modern digital threats.
-          </p>
-
-          {/* Skills Tags */}
-          <motion.div
-            className="mt-6 flex gap-4 flex-wrap"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            {["React", "Node.js", "MongoDB", "DevOps"].map((skill) => (
-              <span
-                key={skill}
-                className="px-4 py-2 bg-gray-800 rounded-lg hover:bg-white hover:text-black transition duration-300 cursor-default"
-              >
-                {skill}
-              </span>
-            ))}
-          </motion.div>
-        </motion.div>
-
-        {/* RIGHT SIDE */}
-        <motion.div
-          initial={{ opacity: 0, x: 60 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="bg-gradient-to-br from-gray-900 to-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-2xl transition duration-500"
-        >
-          <h3 className="text-2xl font-semibold mb-6">Highlights</h3>
-
-          <ul className="space-y-4 text-gray-300">
-            {[
-              "🎓 BSc in IT (GPA: 3.89)",
-              "💼 Working at Commercial Bank of Ethiopia",
-              "💻 Fullstack Developer (React/Nodejs)",
-              "🔐 Interested in DevOps",
-              "🚀 Built Equb Management System (Thesis)",
-            ].map((item, index) => (
-              <motion.li
-                key={index}
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ delay: index * 0.15 }}
-                viewport={{ once: true }}
-              >
-                {item}
-              </motion.li>
-            ))}
-          </ul>
-        </motion.div>
+    <section id="about" className="scroll-mt-24 border-y border-white/[.06] bg-[#0b1019]/70 py-24 md:py-28">
+      <div className="section-wrap grid gap-12 md:grid-cols-[.8fr_1.2fr] md:gap-20">
+        <div><p className="section-kicker mb-4">A little about me</p><h2 className="section-title">Curious by nature.<br/><span className="text-slate-500">Practical by design.</span></h2></div>
+        <div>
+          <p className="text-lg leading-8 text-slate-300">I&apos;m an IT graduate who enjoys understanding how technology works end to end — from the interfaces people use to the systems and infrastructure behind them.</p>
+          <p className="mt-5 leading-8 text-slate-400">My experience spans software development and information systems in the banking environment. I&apos;m particularly interested in building dependable applications, improving system performance, and growing deeper into DevOps and cybersecurity.</p>
+          <div className="mt-9 grid gap-3">
+            {highlights.map(({icon:Icon,title,detail},i)=><motion.div key={title} initial={{opacity:0,x:12}} whileInView={{opacity:1,x:0}} viewport={{once:true}} transition={{delay:i*.08}} className="panel flex items-start gap-4 rounded-2xl p-4 md:p-5">
+              <span className="rounded-xl border border-[#8bafff]/20 bg-[#8bafff]/10 p-3 text-[#a9c4ff]"><Icon size={18}/></span>
+              <div><h3 className="font-semibold text-slate-100">{title}</h3><p className="mt-1 text-sm leading-6 text-slate-500">{detail}</p></div>
+            </motion.div>)}
+          </div>
+        </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

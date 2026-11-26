@@ -1,188 +1,38 @@
 "use client";
-
-import { motion } from "framer-motion";
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 import { useState } from "react";
+import { motion } from "framer-motion";
+import { FaGithub, FaExternalLinkAlt, FaImages } from "react-icons/fa";
+
 const projects = [
-{
-  title: "Equb Management System",
-  description:
-    "A system that digitizes traditional Ethiopian savings groups with transparent tracking and payments.",
-  tech: ["Next.js", "Node.js", "Express.js", "MongoDB"],
-  github: "https://github.com/worknehhaile/EQUB-Updated",
-  screenshots: [
-    "/dashboard.png",
-    "/rounds.png",
-    "/login.png",
-    "/payment.png",
-  ],
-},
-  {
-    title: "Smart Student ID Verification",
-    description:
-      "QR-based identity verification system designed to improve student security and reduce manual campus verification processes.",
-    tech: ["JavaScript", "QR Code"],
-    github: "https://github.com/worknehhaile/Smart-Student-ID-Verification",
-    // demo: "https://smart-student-id-verification.vercel.app",
-  },
-  {
-    title: "Personal Portfolio",
-    description:
-      "A responsive portfolio built with Next.js showcasing projects and skills.",
-    tech: ["Next.js", "Tailwind CSS"],
-    github: "https://github.com/worknehhaile/Portfolio-v2",
-    demo: "https://workneh-portfolio.vercel.app/",
-  },
+  { title: "EQUB Management System", type: "Full-stack application", description: "A digital platform designed to support traditional Ethiopian savings groups through member management, round tracking, and improved financial transparency.", tech: ["Next.js", "Node.js", "Express.js", "MongoDB"], github: "https://github.com/worknehhaile/EQUB-Updated", screenshots: ["/dashboard.png", "/rounds.png", "/login.png", "/payment.png"] },
+  { title: "Smart Student ID Verification", type: "Web application", description: "A QR-based identity verification project intended to make student identity checks more efficient and reduce manual verification steps.", tech: ["JavaScript", "QR Code"], github: "https://github.com/worknehhaile/Smart-Student-ID-Verification" },
+  { title: "Personal Portfolio", type: "Personal project", description: "A responsive portfolio built with Next.js to present professional experience, technical skills, and selected projects.", tech: ["Next.js", "React", "Tailwind CSS"], github: "https://github.com/worknehhaile/Portfolio-v2", demo: "https://workneh-portfolio.vercel.app/" },
 ];
-
 export default function Projects() {
-  const [selectedImages, setSelectedImages] = useState(null);
+  const [gallery, setGallery] = useState(null);
   return (
-    <motion.section
-      id="projects"
-      className="min-h-screen px-6 py-24 scroll-mt-20"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      transition={{ duration: 0.7 }}
-      viewport={{ once: true }}
-    >
-      <div className="max-w-6xl mx-auto">
-
-        {/* Section Title */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl font-bold">Projects</h2>
-          <p className="text-gray-400 mt-4">
-            Some of the projects I’ve built and worked on.
-          </p>
-        </motion.div>
-
-        {/* Projects Grid */}
-        <div className="grid md:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 60 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.15 }}
-              viewport={{ once: true }}
-              whileHover={{ y: -10 }}
-              className="bg-gray-900/70 backdrop-blur-md p-8 rounded-3xl border border-gray-800 hover:border-gray-600 transition-all duration-300 shadow-lg hover:shadow-2xl flex flex-col justify-between"
-            >
-              <div>
-                {/* Project Number */}
-                <span className="text-sm text-gray-500">
-                  0{index + 1}
-                </span>
-
-                {/* Title */}
-                <h3 className="text-2xl font-semibold mt-3 mb-4">
-                  {project.title}
-                </h3>
-
-                {/* Description */}
-                <p className="text-gray-400 leading-relaxed mb-6">
-                  {project.description}
-                </p>
-
-                {/* Tech Stack */}
-                <div className="flex flex-wrap gap-2 mb-8">
-                  
-                  {project.tech.map((tech, i) => (
-                    <span
-                      key={i}
-                      className="px-3 py-1 bg-gray-800 rounded-full text-sm text-gray-300 hover:bg-white hover:text-black transition duration-300"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Button */}
-             <div className="flex gap-3 mt-auto">
-              {/* GitHub Button */}
-             {/* GitHub Button - Added conditional check */}
-
-             {project.screenshots && (
-              <button
-                onClick={() => setSelectedImages(project.screenshots)}
-                className="flex-1 flex items-center justify-center gap-2 bg-white text-black px-5 py-3 rounded-xl hover:bg-gray-200 transition duration-300"
-              >
-                Screenshots
-              </button>
-            )}
-            {project.github && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 flex items-center justify-center gap-2 border border-gray-700 px-5 py-3 rounded-xl hover:bg-white hover:text-black transition duration-300"
-              >
-                <FaGithub />
-                GitHub
-              </a>
-            )}
-
-              {/* Live Demo Button */}
-              {project.demo && (
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 flex items-center justify-center gap-2 bg-white text-black px-5 py-3 rounded-xl hover:bg-gray-200 transition duration-300"
-                >
-                  <FaExternalLinkAlt />
-                  Demo
-                </a>
-              )}
+    <section id="projects" className="scroll-mt-24 py-24 md:py-28">
+      <div className="section-wrap">
+        <p className="section-kicker mb-4">Selected work</p><div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end"><h2 className="section-title">Projects that make<br/>ideas tangible.</h2><p className="max-w-sm text-sm leading-7 text-slate-500">A selection of applications and experiments that reflect what I enjoy building.</p></div>
+        <div className="grid gap-5 lg:grid-cols-3">
+          {projects.map((project,i)=><motion.article key={project.title} initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:i*.1}} whileHover={{y:-5}} className="panel flex flex-col rounded-2xl p-6 md:p-7">
+            <div className="mb-7 flex items-center justify-between"><span className="text-xs font-bold tracking-[.15em] text-[#8bafff]">PROJECT 0{i+1}</span><span className="text-xs text-slate-600">{project.type}</span></div>
+            <h3 className="text-xl font-semibold text-white">{project.title}</h3><p className="mt-4 flex-1 text-sm leading-7 text-slate-400">{project.description}</p>
+            <div className="mt-6 flex flex-wrap gap-2">{project.tech.map(t=><span key={t} className="rounded-md bg-white/[.05] px-2.5 py-1.5 text-xs text-slate-400">{t}</span>)}</div>
+            <div className="mt-7 flex flex-wrap items-center gap-4 border-t border-white/[.07] pt-5">
+              {project.screenshots && <button onClick={()=>setGallery(project.screenshots)} className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-white"><FaImages/> Screenshots</button>}
+              <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-white"><FaGithub/> Source <FaExternalLinkAlt size={10}/></a>
+              {project.demo && <a href={project.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-slate-300 hover:text-white">Live <FaExternalLinkAlt size={10}/></a>}
             </div>
-            </motion.div>
-          ))}
+          </motion.article>)}
         </div>
-
       </div>
-        {/* Image Modal */}
-        {selectedImages && (
-  <div
-    className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-6"
-    onClick={() => setSelectedImages(null)}
-  >
-    <div
-      className="bg-gray-900 rounded-3xl max-w-6xl w-full p-6 max-h-[90vh] overflow-y-auto"
-      onClick={(e) => e.stopPropagation()}
-    >
-      <div className="flex justify-between items-center mb-6">
-        <h3 className="text-2xl font-semibold">
-          Equb Management System Screenshots
-        </h3>
-
-        <button
-          onClick={() => setSelectedImages(null)}
-          className="text-2xl"
-        >
-          ✕
-        </button>
-      </div>
-
-      <div className="grid md:grid-cols-2 gap-4">
-        {selectedImages.map((image, index) => (
-          <img
-          key={index}
-          src={image}
-          alt={`Screenshot ${index + 1}`}
-          className="w-full h-auto rounded-xl border border-gray-700 object-contain"
-        />
-        ))}
-      </div>
-    </div>
-  </div>
-)}
-    </motion.section>
+      {gallery && <div role="dialog" aria-modal="true" aria-label="Project screenshots" onClick={()=>setGallery(null)} className="fixed inset-0 z-[70] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm">
+        <div onClick={e=>e.stopPropagation()} className="max-h-[90vh] w-full max-w-5xl overflow-y-auto rounded-2xl border border-white/10 bg-[#101622] p-5 md:p-7">
+          <div className="mb-5 flex items-center justify-between"><h3 className="text-lg font-semibold">EQUB Management System</h3><button onClick={()=>setGallery(null)} aria-label="Close screenshots" className="rounded-lg px-3 py-2 text-slate-300 hover:bg-white/10">✕</button></div>
+          <div className="grid gap-4 md:grid-cols-2">{gallery.map(src=><img key={src} src={src} alt="EQUB application screenshot" className="h-auto w-full rounded-xl border border-white/10"/> )}</div>
+        </div>
+      </div>}
+    </section>
   );
 }

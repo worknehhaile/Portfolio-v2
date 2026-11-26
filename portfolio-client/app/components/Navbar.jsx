@@ -1,161 +1,35 @@
 "use client";
-
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { FaBars, FaTimes } from "react-icons/fa";
+
+const links = [
+  ["About", "about"], ["Experience", "experience"], ["Skills", "skills"],
+  ["Projects", "projects"], ["Credentials", "credentials"], ["Contact", "contact"],
+];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-
-  const navLinks = [
-    "home",
-    "about",
-    "skills",
-    "projects",
-    "contact",
-  ];
-
   return (
-    <nav className="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-6xl z-50">
-      
-      {/* Glass Container */}
-      <motion.div
-        whileHover={{ y: -2 }}
-        className="
-          relative
-          flex
-          justify-between
-          items-center
-          px-6
-          py-4
-          rounded-2xl
-
-          bg-white/10
-          backdrop-blur-2xl
-
-          border
-          border-white/20
-
-          shadow-[0_8px_32px_rgba(255,255,255,0.08)]
-
-          before:absolute
-          before:inset-0
-          before:rounded-2xl
-          before:bg-gradient-to-b
-          before:from-white/10
-          before:to-transparent
-          before:pointer-events-none
-        "
-      >
-        {/* Logo */}
-        <a
-          href="#home"
-          className="
-            text-xl
-            font-bold
-            tracking-wide
-            text-white
-            hover:text-gray-200
-            transition
-            z-10
-          "
-        >
-          {"<WH />"}
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between rounded-2xl border border-white/10 bg-[#0b111c]/85 px-5 py-3 shadow-2xl shadow-black/20 backdrop-blur-xl md:px-7">
+        <a href="#home" aria-label="Workneh Haile home" className="focus-ring text-lg font-bold tracking-tight">
+          <span className="text-[#8bafff]">W</span>H<span className="text-[#7b8799]">.</span>
         </a>
-
-        {/* Desktop Menu */}
-        <ul className="hidden md:flex items-center gap-8 text-sm z-10">
-          {navLinks.map((link) => (
-            <li key={link}>
-              <a
-                href={`#${link}`}
-                className="
-                  capitalize
-                  text-gray-300
-                  hover:text-white
-                  transition-all
-                  duration-300
-                  relative
-                  group
-                "
-              >
-                {link}
-
-                <span
-                  className="
-                    absolute
-                    left-0
-                    -bottom-1
-                    h-[2px]
-                    w-0
-                    rounded-full
-                    bg-white
-                    transition-all
-                    duration-300
-                    group-hover:w-full
-                  "
-                ></span>
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        {/* Mobile Menu Button */}
-        <button
-          className="md:hidden text-2xl text-white z-10"
-          onClick={() => setOpen(!open)}
-        >
+        <div className="hidden items-center gap-7 md:flex">
+          {links.map(([label, id]) => <a key={id} href={`#${id}`} className="focus-ring text-sm text-slate-400 transition hover:text-white">{label}</a>)}
+          <a href="#contact" className="rounded-xl border border-[#8bafff]/40 bg-[#8bafff]/10 px-4 py-2 text-sm font-semibold text-[#c3d5ff] transition hover:bg-[#8bafff]/20">Let&apos;s talk <span aria-hidden>↗</span></a>
+        </div>
+        <button type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={() => setOpen(!open)} className="focus-ring rounded-lg p-2 text-xl text-slate-200 md:hidden">
           {open ? <FaTimes /> : <FaBars />}
         </button>
-      </motion.div>
-
-      {/* Mobile Menu */}
+      </nav>
       <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: -15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -15 }}
-            transition={{ duration: 0.25 }}
-            className="
-              md:hidden
-              mt-3
-
-              bg-white/10
-              backdrop-blur-2xl
-
-              border
-              border-white/20
-
-              rounded-2xl
-
-              shadow-[0_8px_32px_rgba(255,255,255,0.08)]
-            "
-          >
-            <ul className="flex flex-col items-center gap-6 py-8 text-base">
-              {navLinks.map((link) => (
-                <li key={link}>
-                  <a
-                    href={`#${link}`}
-                    onClick={() => setOpen(false)}
-                    className="
-                      capitalize
-                      text-gray-300
-                      hover:text-white
-                      transition-all
-                      duration-300
-                      hover:scale-105
-                    "
-                  >
-                    {link}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        )}
+        {open && <motion.div initial={{opacity:0,y:-8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}} className="mx-auto mt-2 max-w-6xl rounded-2xl border border-white/10 bg-[#0b111c]/95 p-3 shadow-xl backdrop-blur-xl md:hidden">
+          {links.map(([label,id]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3 text-sm text-slate-300 hover:bg-white/5 hover:text-white">{label}</a>)}
+          <a href="#contact" onClick={() => setOpen(false)} className="mt-2 block rounded-xl bg-[#8bafff] px-4 py-3 text-center text-sm font-semibold text-[#07101f]">Let&apos;s talk</a>
+        </motion.div>}
       </AnimatePresence>
-
-    </nav>
+    </header>
   );
 }
