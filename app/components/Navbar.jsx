@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -21,8 +21,17 @@ const links = [
 ];
 
 
+
+
 function ThemeSwitcher() {
   const { theme, setTheme } = useTheme();
+
+  // Avoid hydration mismatch without setting state inside an effect.
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
   const options = [
     { value: "light", label: "Light mode", icon: FaSun },
@@ -37,7 +46,7 @@ function ThemeSwitcher() {
       aria-label="Choose color theme"
     >
       {options.map(({ value, label, icon: Icon }) => {
-        const active = theme === value;
+        const active = mounted && theme === value;
 
         return (
           <button
@@ -47,6 +56,7 @@ function ThemeSwitcher() {
             aria-label={label}
             aria-pressed={active}
             title={label}
+            disabled={!mounted}
             className={`theme-option ${active ? "active" : ""}`}
           >
             <Icon size={14} />
@@ -56,7 +66,6 @@ function ThemeSwitcher() {
     </div>
   );
 }
-
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
