@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { FaEnvelope, FaMapMarkerAlt, FaLinkedin, FaGithub, FaArrowRight } from "react-icons/fa";
 
@@ -7,6 +7,15 @@ export default function Contact() {
   const [form,setForm] = useState({name:"",email:"",message:""});
   const [loading,setLoading] = useState(false);
   const [notice,setNotice] = useState({type:"",text:""});
+  useEffect(() => {
+  if (notice.type !== "success") return;
+
+  const timer = setTimeout(() => {
+    setNotice({ type: "", text: "" });
+  }, 5000);
+
+  return () => clearTimeout(timer);
+}, [notice]);
   const change = e => setForm(current=>({...current,[e.target.name]:e.target.value}));
   const submit = async e => {
     e.preventDefault();
