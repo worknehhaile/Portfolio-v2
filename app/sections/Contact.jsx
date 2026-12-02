@@ -13,9 +13,9 @@ export default function Contact() {
     if (loading) return;
     setLoading(true); setNotice({type:"",text:""});
     try {
-      const api = process.env.NEXT_PUBLIC_API_URL;
-      if (!api) throw new Error("The contact service is not configured. Please email me directly.");
-      const response = await fetch(`${api.replace(/\/$/,"")}/api/contact`, {
+      const endpoint = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT;
+      if (!endpoint) throw new Error("The contact service is not configured. Please email me directly.");
+      const response = await fetch(endpoint, {
         method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(form)
       });
       const data = await response.json().catch(()=>({}));
