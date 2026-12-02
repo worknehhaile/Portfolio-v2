@@ -21,7 +21,7 @@ export default function Contact() {
       const data = await response.json().catch(()=>({}));
       if (!response.ok) throw new Error(data.error || data.message || "Unable to send your message. Please try again.");
       setForm({name:"",email:"",message:""});
-      setNotice({type:"success",text:"Thanks for your message! I will get back to you as soon as possible."});
+      setNotice({type:"success",text:"Message received! Thanks for reaching out. I've received your message and will get back to you as soon as possible."});
     } catch(error) {
       setNotice({type:"error",text:error.message || "Something went wrong. Please email me directly."});
     } finally { setLoading(false); }
